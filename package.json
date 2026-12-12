@@ -1,0 +1,19 @@
+{
+  "name": "caption-jualan",
+  "version": "1.0.0",
+  "description": "Buat caption jualan, judul marketplace, dan hashtag dari foto produk dengan Gemini.",
+  "main": "server.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#15803d" />
+  <title>Caption Jualan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Caption Jualan</h1>
+    <p>Foto produkmu, caption jualannya kami bantu buatkan.</p>
+  </header>
+
+  <main class="wrap">
+    <form id="form" class="panel" novalidate>
+      <label class="upload" id="uploadBox">
+        <input type="file" id="foto" accept="image/*" capture="environment" />
+        <img id="preview" alt="Preview foto produk" hidden />
+        <span id="uploadHint" class="upload-hint">
+          <strong>📷 Ambil / pilih foto produk</strong>
+          <small>JPG, PNG, atau WEBP</small>
+        </span>
+      </label>
+      <button type="button" id="gantiFoto" class="link-btn" hidden>Ganti foto</button>
+
+      <div class="field">
+        <label for="nama">Nama produk <span class="opt">(opsional)</span></label>
+        <input id="nama" type="text" maxlength="100" placeholder="cth: Keripik Singkong Balado" />
+      </div>
+
+      <div class="field">
+        <label for="harga">Harga modal <span class="opt">(opsional)</span></label>
+        <div class="rp">
+          <span>Rp</span>
+          <input id="harga" type="text" inputmode="numeric" placeholder="cth: 15.000" />
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>Gaya bahasa</legend>
+        <div class="chips">
+          <label><input type="radio" name="gaya" value="Santai" checked /><span>Santai</span></label>
+          <label><input type="radio" name="gaya" value="Formal" /><span>Formal</span></label>
+          <label><input type="radio" name="gaya" value="Lucu" /><span>Lucu</span></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submitBtn" class="primary">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="label">Buat Caption</span>
+      </button>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="hasil" class="hasil" hidden aria-live="polite">
+      <h2>Hasil</h2>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <footer class="foot">Hasil dari AI, cek lagi sebelum diposting ya.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
