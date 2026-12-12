@@ -106,7 +106,7 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '8mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/healthz', (_req, res) => res.json({ ok: true }));
+app.get('/health', (_req, res) => res.json({ ok: true }));
 
 function formatRupiah(n) {
   return 'Rp' + Math.round(n).toLocaleString('id-ID');
