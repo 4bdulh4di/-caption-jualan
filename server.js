@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -188,6 +188,8 @@ app.post('/api/caption', rateLimit, async (req, res) => {
         responseMimeType: 'application/json',
         responseSchema: RESPONSE_SCHEMA,
         temperature: 0.7,
+        // Tugas copywriting ringan: pikir sedikit saja agar respons cepat
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       },
     });
 

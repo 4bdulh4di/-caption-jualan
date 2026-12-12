@@ -80,7 +80,7 @@
   function setLoading(on) {
     submitBtn.disabled = on;
     submitBtn.classList.toggle('loading', on);
-    submitBtn.querySelector('.label').textContent = on ? 'Sedang menulis caption…' : 'Buat Caption';
+    submitBtn.querySelector('.label').textContent = on ? 'Sedang menulis caption… (±30 detik)' : 'Buat Caption';
   }
 
   async function copyText(text, btn) {
