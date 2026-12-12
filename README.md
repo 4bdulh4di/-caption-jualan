@@ -9,7 +9,8 @@ Aplikasi web sederhana: foto produknya, lalu AI (Gemini) membuat caption jualan 
 ## Fitur
 - Ambil foto langsung dari kamera atau pilih dari galeri, dengan preview
 - Foto dikompres di browser (maks 1024px) agar hemat kuota
-- Kolom opsional: nama produk, harga modal (Rp), gaya bahasa (Santai / Formal / Lucu)
+- Kolom opsional: nama produk, harga modal (Rp), gaya bahasa (Santai / Formal / Lucu / **Gaya Saya**)
+- **Gaya Saya**: tulis gaya bahasa sendiri atau tempel contoh caption buatanmu, lalu AI meniru gayanya (tersimpan otomatis di perangkat)
 - Hasil dalam kartu terpisah, masing-masing dengan tombol **Salin**:
   - Nama produk
   - Deskripsi singkat

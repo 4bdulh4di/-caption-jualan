@@ -15,6 +15,42 @@
 
   let compressed = null; // { dataUrl, mimeType }
 
+  // --- Gaya Saya: tersimpan di localStorage ---
+  const gayaSayaBox = $('gayaSayaBox');
+  const gayaKustom = $('gayaKustom');
+  const gayaCount = $('gayaCount');
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* mode privat */ } },
+  };
+
+  function selectedGaya() {
+    return form.querySelector('input[name="gaya"]:checked').value;
+  }
+  function syncGayaUI() {
+    const isSaya = selectedGaya() === 'Saya';
+    gayaSayaBox.hidden = !isSaya;
+    gayaCount.textContent = `${gayaKustom.value.length}/800`;
+  }
+
+  gayaKustom.value = store.get('gayaKustom') || '';
+  const savedGaya = store.get('gaya');
+  const savedRadio = savedGaya && form.querySelector(`input[name="gaya"][value="${CSS.escape(savedGaya)}"]`);
+  if (savedRadio) savedRadio.checked = true;
+  syncGayaUI();
+
+  form.querySelectorAll('input[name="gaya"]').forEach((r) =>
+    r.addEventListener('change', () => {
+      store.set('gaya', selectedGaya());
+      syncGayaUI();
+      if (selectedGaya() === 'Saya' && !gayaKustom.value) gayaKustom.focus();
+    })
+  );
+  gayaKustom.addEventListener('input', () => {
+    store.set('gayaKustom', gayaKustom.value);
+    syncGayaUI();
+  });
+
   function showError(msg) {
     errorBox.textContent = msg;
     errorBox.hidden = false;
@@ -164,6 +200,11 @@
       showError('Unggah atau ambil foto produk dulu ya 📷');
       return;
     }
+    if (selectedGaya() === 'Saya' && !gayaKustom.value.trim()) {
+      showError('Kolom "Gaya Saya" masih kosong. Tulis gayamu atau tempel contoh caption dulu ya ✍️');
+      gayaKustom.focus();
+      return;
+    }
 
     setLoading(true);
     try {
@@ -175,7 +216,8 @@
           mimeType: compressed.mimeType,
           namaProduk: $('nama').value.trim(),
           hargaModal: hargaInput.value.replace(/\D/g, ''),
-          gaya: form.querySelector('input[name="gaya"]:checked').value,
+          gaya: selectedGaya(),
+          gayaKustom: selectedGaya() === 'Saya' ? gayaKustom.value.trim() : '',
         }),
       });
       let data = {};

@@ -78,8 +78,18 @@ input[type="text"]:focus { outline: 2px solid var(--green); border-color: var(--
 .rp { display: flex; align-items: center; gap: 8px; }
 .rp span { font-weight: 600; color: var(--muted); }
 
-.chips { display: flex; gap: 8px; }
-.chips label { flex: 1; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 400px) { .chips { grid-template-columns: repeat(2, 1fr); } }
+.chips label { min-width: 0; }
+
+.gaya-saya { margin-top: 12px; }
+.gaya-saya label { display: block; font-size: .9rem; margin-bottom: 6px; color: var(--text); }
+.gaya-saya textarea {
+  width: 100%; font: inherit; font-size: 1rem; padding: 12px; resize: vertical;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+}
+.gaya-saya textarea:focus { outline: 2px solid var(--green); border-color: var(--green); }
+.gaya-saya-meta { display: flex; justify-content: space-between; color: var(--muted); margin-top: 4px; }
 .chips input { position: absolute; opacity: 0; }
 .chips span {
   display: block; text-align: center; padding: 10px 8px;
